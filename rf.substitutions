@@ -1,0 +1,28 @@
+file "hprf.template" { pattern
+{P, R, PORT, ADDR, MINFREQ, MAXFREQ, MINAMPL, MAXAMPL, TIMEOUT }
+{Trap:, RF1:, TRAP_RF1, 0, 0.001, 15.0e+6, 0.010, 10.0, 0}
+#{Trap:, RF2:, TRAP_RF2, 0, 0.001, 80.0e+6, 0.010, 10.0, 0}
+{Trap:, RF3:, TRAP_RF3, 0, 0.001, 20.0e+6, 0.010, 10.0, 0}
+{Trap:, RF4:, TRAP_RF4, 0, 0.001, 80.0e+6, 0.010, 10.0, 0}
+{Trap:, RF5:, TRAP_RF5, 0, 0.001, 15.0e+6, 0.010, 10.0, 0}
+# RF6 amp mod generator removed 5/2018
+#{Trap:, RF6:, TRAP_RF6, 0, 0.001, 15.0e+6, 0.010, 10.0, 0}
+{Trap:, RF7:, TRAP_RF7_8, 0, 0.001, 15.0e+6, 0.005, 10.0, 0}
+{Trap:, RF8:, TRAP_RF7_8, 1, 0.001, 15.0e+6, 0.005, 10.0, 0}
+# Comment out RF9 and RF10, 2022-10-19
+{Trap:, RF9:, TRAP_RF9_10, 0, 0.001, 15.0e+6, 0.005, 10.0, 0}
+{Trap:, RF10:, TRAP_RF9_10, 1, 0.001, 15.0e+6, 0.005, 10.0, 0}
+# {Trap:, RF7:, TRAP_RF7_8, 0, 0.001, 30.0e+6, 0.005, 10.0, 0}
+# Set RF of SPIG to separate server, 2022-10-19
+#{SPIG:, RF:, SPIG_RF, 0, 0.5e+6, 10.0e+6, 0.050, 10.0, 0}
+# {Cooler:, RF:, COOLER_RF, 0, 100.0e+3, 1300.0e+3, 0.020, 10.0, 0}
+# {Cooler:, MiniRFQ:, COOLER_RF, 1, 100.0e+3, 1300.0e+3, 0.020, 10.0, 0}
+}
+#file "hprf_setModAfterFreqChange.template" { pattern
+#{P, R, PORT, ADDR, MINFREQ, MAXFREQ, MINAMPL, MAXAMPL, TIMEOUT }
+#{Cooler:, RF1:, COOLER_RF_GEN_1, 0, 0.001, 15.0e+5, 0.005, 2.3, 0}
+#{Cooler:, RF2:, COOLER_RF_GEN_1, 1, 0.001, 15.0e+5, 0.005, 2.3, 0}
+#{Cooler:, RF3:, COOLER_RF_GEN_2, 0, 0.001, 15.0e+5, 0.005, 10.0, 0}
+#{Cooler:, RF4:, COOLER_RF_GEN_2, 1, 0.001, 15.0e+5, 0.005, 5.0, 0}
+#
+#}

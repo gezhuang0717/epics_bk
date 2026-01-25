@@ -1,0 +1,4 @@
+epicsEnvSet("ARCH","linux-x86_64")
+epicsEnvSet("IOC","hprfApp")
+epicsEnvSet("TOP","/opt/epics")
+epicsEnvSet("EPICS_BASE","/opt/epics")

@@ -1,0 +1,304 @@
+record(mbbiDirect, "$(P)$(R)State") {
+    field(PINI, "1")
+    field(DTYP, "asynUInt32Digital")
+    field(INP,  "@asynMask($(PORT),0,0xffff,$(TIMEOUT))STATE")
+    field(SCAN, ".2 second")
+}
+
+record(bi, "$(P)$(R)State:OUTP") {
+    field(PINI, "1")
+    field(INP,  "$(P)$(R)State.B0 .CP")
+    field(ZNAM, "OFF")
+    field(ONAM, "ON")
+    field(ZSV,  "MINOR")
+    field(OSV,  "NO_ALARM")
+}
+
+record(bi, "$(P)$(R)State:AM") {
+    field(PINI, "1")
+    field(INP,  "$(P)$(R)State.B1 .CP")
+    field(ZNAM, "OFF")
+    field(ONAM, "ON")
+}
+
+record(bi, "$(P)$(R)State:Burst_Start") {
+    field(PINI, "1")
+    field(INP,  "$(P)$(R)State.B2 .CP")
+    field(ZNAM, "OFF")
+    field(ONAM, "ON")
+}
+
+record(bi, "$(P)$(R)State:Gated_Burst") {
+    field(PINI, "1")
+    field(INP,  "$(P)$(R)State.B3 .CP")
+    field(ZNAM, "OFF")
+    field(ONAM, "ON")
+}
+
+record(bi, "$(P)$(R)State:AM_with_other") {
+    field(PINI, "1")
+    field(INP,  "$(P)$(R)State.B4 .CP")
+    field(ZNAM, "OFF")
+    field(ONAM, "ON")
+}
+
+record(longin, "$(P)$(R)Model") {
+    field(PINI, "1")
+    field(DTYP, "asynInt32")
+    field(INP,  "@asyn($(PORT),0,$(TIMEOUT))MODEL")
+}
+
+record(bo, "$(P)$(R)Output") {
+    field(DTYP, "asynInt32")
+    field(OUT,  "@asyn($(PORT),0,$(TIMEOUT))OUTPUT")
+    field(ZNAM, "off")
+    field(ONAM, "on")
+}
+
+record(bo, "$(P)$(R)Phase_Sync") {
+    field(DTYP, "asynInt32")
+    field(OUT,  "@asyn($(PORT),0,$(TIMEOUT))PHASE_SYNC")
+    field(ZNAM, "off")
+    field(ONAM, "on")
+}
+
+record(bo, "$(P)$(R)High_Impedance") {
+    field(DTYP, "asynInt32")
+    field(OUT,  "@asyn($(PORT),0,$(TIMEOUT))HIGH_IMPEDANCE")
+    field(ZNAM, "off")
+    field(ONAM, "on")
+}
+
+record(longout, "$(P)$(R)Shape") {
+    field(DTYP, "asynInt32")
+    field(OUT,  "@asynMask($(PORT),0,$(TIMEOUT))SHAPE")
+}
+
+record(longout, "$(P)$(R)Modulation") {
+    field(DTYP, "asynInt32")
+    field(OUT,  "@asynMask($(PORT),0,$(TIMEOUT))MODULATION")
+}
+
+record(longout, "$(P)$(R)Burst_Count") {
+    field(DTYP, "asynInt32")
+    field(OUT,  "@asynMask($(PORT),0,$(TIMEOUT))BURST_COUNT")
+    field(DRVL, "0")
+    field(DRVH, "3000000")
+}
+
+record(ao, "$(P)$(R)Phase")
+{
+    field(DTYP, "asynFloat64")
+    field(OUT,  "@asyn($(PORT),0,$(TIMEOUT))PHASE")
+    field(PREC, "3")
+    field(DRVL, "-180.0")
+    field(DRVH, "180.0")
+}
+
+record(ai, "$(P)$(R)Amplitude")
+{
+	field(DTYP, "Soft Channel")
+	field(INP, 0)
+	field(FLNK,"$(P)$(R)AmplitudeCalc")
+}
+
+record(calcout, "$(P)$(R)AmplitudeCalc")
+{
+	field(INPA, "$(P)$(R)Amplitude")
+	field(INPB, "$(P)$(R)AmplitudeOffset")
+	field(CALC, "A + B")
+	field(OUT, "$(P)$(R)AmplitudeWithOffset .PP")
+	field(OOPT, "Every Time")
+	field(DOPT, "Use CALC")
+	field(SCAN, "Passive")
+}
+
+record(ai, "$(P)$(R)AmplitudeOffset")
+{
+	field(DTYP, "Soft Channel")
+}
+
+record(ao, "$(P)$(R)AmplitudeWithOffset")
+{
+    field(DTYP, "asynFloat64")
+    field(OUT,  "@asyn($(PORT),0,$(TIMEOUT))AMPLITUDE")
+    field(PREC, "3")
+    field(DRVL, "$(MINAMPL)")
+    field(DRVH, "$(MAXAMPL)")
+}
+
+#record(ai, "$(P)$(R)Amplitude_RBV")
+#{
+#    field(PINI,  "1")
+#    field(DTYP, "asynFloat64")
+#    field(INP,  "@asyn($(PORT),0,$(TIMEOUT))AMPLITUDE_RBV")
+#}
+
+record(ao, "$(P)$(R)Frequency")
+{
+    field(DTYP, "asynFloat64")
+    field(OUT,  "@asyn($(PORT),0,$(TIMEOUT))FREQUENCY")
+    field(EGU, "Hz")
+    field(DRVL, "$(MINFREQ)")
+    field(DRVH, "$(MAXFREQ)")
+    # field(DRVH, "80000000.0")
+    field(PREC, "3")
+}
+
+#record(ai, "$(P)$(R)Frequency_RBV")
+#{
+#    field(PINI,  "1")
+#    field(DTYP, "asynFloat64")
+#    field(INP,  "@asyn($(PORT),0,$(TIMEOUT))FREQUENCY_RBV")
+#}
+
+record(ao, "$(P)$(R)Offset")
+{
+    field(DTYP, "asynFloat64")
+    field(OUT,  "@asyn($(PORT),0,$(TIMEOUT))OFFSET")
+    field(PREC, "3")
+    field(DRVL, "-5.0")
+    field(DRVH, "5.0")
+}
+
+#record(ai, "$(P)$(R)Offset_RBV")
+#{
+#   field(PINI,  "1")
+#    field(DTYP, "asynFloat64")
+#    field(INP,  "@asyn($(PORT),0,$(TIMEOUT))OFFSET_RBV")
+#}
+
+# Channel 2
+record(mbbiDirect, "$(P)$(R2)State") {
+    field(PINI, "1")
+    field(DTYP, "asynUInt32Digital")
+    field(INP,  "@asynMask($(PORT),1,0xffff,$(TIMEOUT))STATE")
+    field(SCAN, ".2 second")
+}
+
+record(bi, "$(P)$(R2)State:OUTP") {
+    field(PINI, "1")
+    field(INP,  "$(P)$(R2)State.B0 .CP")
+    field(ZNAM, "OFF")
+    field(ONAM, "ON")
+    field(ZSV,  "MINOR")
+    field(OSV,  "NO_ALARM")
+}
+
+record(bi, "$(P)$(R2)State:AM") {
+    field(PINI, "1")
+    field(INP,  "$(P)$(R2)State.B1 .CP")
+    field(ZNAM, "OFF")
+    field(ONAM, "ON")
+}
+
+record(bi, "$(P)$(R2)State:Burst_Start") {
+    field(PINI, "1")
+    field(INP,  "$(P)$(R2)State.B2 .CP")
+    field(ZNAM, "OFF")
+    field(ONAM, "ON")
+}
+
+record(bi, "$(P)$(R2)State:Gated_Burst") {
+    field(PINI, "1")
+    field(INP,  "$(P)$(R2)State.B3 .CP")
+    field(ZNAM, "OFF")
+    field(ONAM, "ON")
+}
+
+record(bo, "$(P)$(R2)Reset") {
+    field(DTYP, "asynInt32")
+    field(OUT,  "@asyn($(PORT),1,$(TIMEOUT))RESET")
+    field(ZNAM, "off")
+    field(ONAM, "on")
+}
+
+record(bo, "$(P)$(R2)Output") {
+    field(DTYP, "asynInt32")
+    field(OUT,  "@asyn($(PORT),1,$(TIMEOUT))OUTPUT")
+    field(ZNAM, "off")
+    field(ONAM, "on")
+}
+
+record(bo, "$(P)$(R2)High_Impedance") {
+    field(DTYP, "asynInt32")
+    field(OUT,  "@asyn($(PORT),1,$(TIMEOUT))HIGH_IMPEDANCE")
+    field(ZNAM, "off")
+    field(ONAM, "on")
+}
+
+record(longout, "$(P)$(R2)Shape") {
+    field(DTYP, "asynInt32")
+    field(OUT,  "@asynMask($(PORT),1,$(TIMEOUT))SHAPE")
+}
+
+record(longout, "$(P)$(R2)Modulation") {
+    field(DTYP, "asynInt32")
+    field(OUT,  "@asynMask($(PORT),1,$(TIMEOUT))MODULATION")
+}
+
+record(longout, "$(P)$(R2)Burst_Count") {
+    field(DTYP, "asynInt32")
+    field(OUT,  "@asynMask($(PORT),1,$(TIMEOUT))BURST_COUNT")
+    field(DRVL, "1")
+    field(DRVH, "65535")
+}
+
+record(ao, "$(P)$(R2)Phase")
+{
+    field(DTYP, "asynFloat64")
+    field(OUT,  "@asyn($(PORT),1,$(TIMEOUT))PHASE")
+    field(PREC, "3")
+    field(DRVL, "-180.0")
+    field(DRVH, "180.0")
+}
+
+record(ao, "$(P)$(R2)Amplitude")
+{
+    field(DTYP, "asynFloat64")
+    field(OUT,  "@asyn($(PORT),1,$(TIMEOUT))AMPLITUDE")
+    field(PREC, "3")
+    field(DRVL, "$(MINAMPL)")
+    field(DRVH, "$(MAXAMPL)")
+}
+
+#record(ai, "$(P)$(R2)Amplitude_RBV")
+#{
+#    field(PINI,  "1")
+#    field(DTYP, "asynFloat64")
+#    field(INP,  "@asyn($(PORT),1,$(TIMEOUT))AMPLITUDE_RBV")
+#}
+
+record(ao, "$(P)$(R2)Frequency")
+{
+    field(DTYP, "asynFloat64")
+    field(OUT,  "@asyn($(PORT),1,$(TIMEOUT))FREQUENCY")
+    field(EGU, "Hz")
+    field(DRVL, "$(MINFREQ)")
+    field(DRVH, "$(MAXFREQ)")
+    # field(DRVH, "80000000.0")
+    field(PREC, "6")
+}
+
+#record(ai, "$(P)$(R2)Frequency_RBV")
+#{
+#    field(PINI,  "1")
+#    field(DTYP, "asynFloat64")
+#    field(INP,  "@asyn($(PORT),1,$(TIMEOUT))FREQUENCY_RBV")
+#}
+
+record(ao, "$(P)$(R2)Offset")
+{
+    field(DTYP, "asynFloat64")
+    field(OUT,  "@asyn($(PORT),1,$(TIMEOUT))OFFSET")
+    field(PREC, "3")
+    field(DRVL, "-5.0")
+    field(DRVH, "5.0")
+}
+
+#record(ai, "$(P)$(R2)Offset_RBV")
+#{
+#   field(PINI,  "1")
+#    field(DTYP, "asynFloat64")
+#    field(INP,  "@asyn($(PORT),1,$(TIMEOUT))OFFSET_RBV")
+#}
